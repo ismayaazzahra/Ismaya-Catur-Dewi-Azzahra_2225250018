@@ -1819,10 +1819,13 @@ function openBox(x,y){
     chips(-6,-26,'#DC2626',.7)+chips(6,-28,'#FACC15',.7)+candy(0,-40,'#EC4899'));
 }
 function papan(x,y,a,b){
-  return at(x,y,1,'<rect x="-24" y="-36" width="4" height="36" fill="#5B3A1E"/><rect x="20" y="-36" width="4" height="36" fill="#5B3A1E"/>'+
-    '<rect x="-35" y="-42" width="70" height="28" rx="4" fill="#8B5A2B"'+OL+'/><path d="M-33 -28 H33" stroke="#6B4423" stroke-width="1"/>'+
-    '<text x="0" y="-30.5" text-anchor="middle"'+FONT+' font-size="10" font-weight="900" fill="#FFF4E0">'+a+'</text>'+
-    '<text x="0" y="-18.5" text-anchor="middle"'+FONT+' font-size="8.5" font-weight="800" fill="#FDE68A">'+b+'</text>');
+  const fit = (t,f,max)=> (t.length*f > max ? ' textLength="'+max+'" lengthAdjust="spacingAndGlyphs"' : '');
+  return at(x,y,1,'<ellipse class="ripple" cx="-20" cy="0" rx="6" ry="2" fill="none" stroke="#CFFAFE" stroke-width="1.4"/><ellipse class="ripple" cx="20" cy="0" rx="6" ry="2" fill="none" stroke="#CFFAFE" stroke-width="1.4" style="animation-delay:-1.2s"/>'+
+    '<rect x="-22" y="-38" width="4" height="38" fill="#5B3A1E"/><rect x="18" y="-38" width="4" height="38" fill="#5B3A1E"/>'+
+    '<rect x="-40" y="-44" width="80" height="30" rx="4" fill="#8B5A2B"'+OL+'/><rect x="-37" y="-41" width="74" height="24" rx="3" fill="none" stroke="#B07A45" stroke-width="1"/>'+
+    '<circle cx="-35" cy="-39" r="1.3" fill="#FDE68A"/><circle cx="35" cy="-39" r="1.3" fill="#FDE68A"/>'+
+    '<text x="0" y="-31.5" text-anchor="middle"'+FONT+' font-size="9.5" font-weight="900" fill="#FFF4E0"'+fit(a,5.6,68)+'>'+a+'</text>'+
+    '<text x="0" y="-20.5" text-anchor="middle"'+FONT+' font-size="8" font-weight="800" fill="#FDE68A"'+fit(b,4.8,68)+'>'+b+'</text>');
 }
 /* --- elemen karnaval jajanan --- */
 function ferris(x,y){
@@ -1990,25 +1993,25 @@ function pulauSVG(allDone, diam){
     palm(96,92,.85,0,0)+palm(268,90,.85,1,.9)+crown(122,98)+goblet(250,104)+
     chestKecil(108,124)+goldBars(236,126,.9)+coins(132,136)+coins(262,138,.8)+
     necklace(128,112,.8)+necklace(238,142,.7)+gem(146,128,'#E11D48')+gem(96,136,'#22D3EE')+gem(272,120,'#A3E635')+gem(222,108,'#F472B6')+gem(110,104,'#FDE047')+
-    starfish(90,150,'#F87171')+shell(262,152)+kilau(118,86,.8,.2)+kilau(258,84,.9,1)+kilau(100,116,.6,1.6)+kilau(280,134,.7,.5);
+    starfish(90,150,'#F87171')+shell(262,152)+kilau(118,86,.8,.2)+kilau(258,84,.9,1)+kilau(100,116,.6,1.6)+kilau(280,134,.7,.5)+papan(320,152,'Kotak Misteri','Hadiah Akhir');
   // 5. Dermaga Paket: kantor kurir, derek, dermaga, mobil paket
   s += riak([195,246],150,70,1) + island([195,246],150,70,'#D9B48A','#7A5434',5)+
     pier(318,270,44)+house(250,222,56,28,'#F1E3C8','#CDB892','#B91C1C','PAKET')+crane(336,264)+
-    van(80,236)+tree2(292,212,.7)+kraft(70,266,8)+kraft(86,273,8)+kraft(78,256,6)+
-    kraft(224,264,9)+kraft(242,271,9)+kraft(233,252,7)+pallet(274,288)+kraft(274,284,7)+forklift(306,296,1)+barrel(100,292)+
+    tree2(292,212,.7)+kraft(104,272,7)+kraft(118,279,6)+
+    kraft(224,264,9)+kraft(242,271,9)+kraft(233,252,7)+pallet(274,288)+kraft(274,284,7)+forklift(306,296,1)+van(98,298)+
     person(206,300,{shirt:'#DC2626',carry:'box',d:22,t:5,dl:1})+person(258,248,{shirt:'#FDE047',pants:'#57534E',hair:'#3F2A14',s:.9})+
-    '<path d="M300 318 L344 318 L336 330 L308 330Z" fill="#7A4A23" stroke="#3B2412" stroke-width="1.2"/>' + kraft(322,318,7)+
+    '<path d="M300 318 L344 318 L336 330 L308 330Z" fill="#7A4A23" stroke="#3B2412" stroke-width="1.2"/>' + kraft(322,318,7)+papan(40,278,'Dermaga Paket','Misi Literasi')+
     birds('M380 190 C 300 160, 240 200, 160 175 C 80 150, 20 190, -40 170', 3, 16, '#F8FAFC', diam);
   // 4. Gudang Kaleng: gudang, piramida kaleng, forklift
   s += riak([165,406],150,70,2) + island([165,406],150,70,'#A9C1CF','#5F7B8C',4)+
-    at(92,392,.75,warehouse(0,0))+pine(300,412,.6)+barrel(270,396)+barrel(284,403)+barrel(276,384)+
+    at(92,392,.75,warehouse(0,0))+barrel(28,426)+
     canPyr(46,448,['#DC2626','#E5E7EB','#FACC15'])+canPyr(110,456,['#FACC15','#DC2626','#E5E7EB'])+forklift(160,440)+
-    pallet(282,440)+kraft(282,436,7)+can(262,452,'#DC2626')+can(276,458,'#FACC15')+
+    pallet(268,448)+kraft(268,444,7)+can(246,452,'#DC2626')+can(258,460,'#FACC15')+papan(320,434,'Gudang Kaleng','Latihan')+
     person(150,468,{shirt:'#FACC15',pants:'#1E3A5F',hair:'#1C1917',d:-20,t:6,dl:2});
   // 3. Pasar Beras: lapak, pembeli berjalan, karung beras
   s += riak([195,566],150,70,3) + island([195,566],150,70,'#E8C766','#A9782F',3)+
     bunting(196,506,342,516,12)+stall(218,540,'#DB2777')+stall(268,536,'#CA8A04')+stall(316,548,'#DC2626')+
-    umbrella(76,568)+sack(64,598)+sack(84,602,.9)+sack(74,586,.8)+
+    umbrella(92,540)+sack(92,612)+sack(110,618,.9)+sack(100,600,.8)+papan(40,600,'Pasar Beras','Contoh Bertahap')+
     person(238,556,{shirt:'#0EA5E9',hijab:'#F472B6',carry:'basket',s:.9})+person(290,553,{shirt:'#A3E635',pants:'#57534E',s:.9})+
     person(206,588,{shirt:'#EF4444',hijab:'#FDE68A',carry:'bag',d:34,t:7})+person(262,596,{shirt:'#FDE047',pants:'#1E3A5F',hair:'#3F2A14',carry:'bag',d:-30,t:8,dl:2})+
     person(234,604,{shirt:'#F472B6',hair:'#1C1917',s:.7,d:26,t:5,dl:1})+person(312,590,{shirt:'#FFFFFF',pants:'#7C2D12',carry:'basket',d:-22,t:6,dl:3})+
@@ -2017,20 +2020,20 @@ function pulauSVG(allDone, diam){
   s += riak([165,726],150,70,4) + island([165,726],150,70,'#8CC56B','#4F7A3A',2)+
     tree2(130,672,.95)+pine(152,676,.9)+tree2(100,676)+pine(78,684,.95)+tree2(52,692,.9)+tree2(165,684,.8)+
     pine(36,712,.8)+tree2(66,716,.85)+pine(120,706,.8)+tree2(146,712,.8)+
-    tree2(270,700,.95)+pine(296,716,.85)+tree2(286,742,.8)+pine(262,748,.8)+
+    tree2(270,700,.95)+pine(258,756,.8)+
     signp(70,756,'#2563EB','BRUTO')+signp(106,762,'#16A34A','NETTO')+signp(142,768,'#EA580C','TARA')+
-    bush(32,750,.8)+bush(168,744,.7)+bush(300,764,.7)+mushroom(46,770)+mushroom(54,776,.8)+mushroom(272,772)+
-    flower(88,782,'#F472B6')+flower(150,786,'#FDE047')+flower(60,786,'#FFF')+flower(282,778,'#F472B6')+flower(170,770,'#FFF')+
-    bookstand(120,792)+pine(176,792,.65)+
+    bush(32,750,.8)+bush(168,744,.7)+mushroom(46,770)+mushroom(54,776,.8)+mushroom(272,782)+
+    flower(88,782,'#F472B6')+flower(150,786,'#FDE047')+flower(60,786,'#FFF')+flower(256,788,'#F472B6')+flower(170,770,'#FFF')+
+    bookstand(120,792)+pine(176,792,.65)+papan(320,770,'Hutan Istilah','Kamus Istilah')+
     birds('M-30 690 C 60 630, 140 690, 220 640 C 290 600, 340 650, 400 620', 4, 14, '#1F2937', diam)+
     birds('M400 760 C 320 700, 240 740, 160 690 C 90 650, 40 690, -30 660', 3, 18, '#1F2937', diam);
   // 1. Pulau Jajanan: karnaval jajanan
   s += riak([195,886],150,70,5) + island([195,886],150,70,'#F2C48D','#B5653A',1)+
     ferris(306,872)+tent(240,866)+bunting(204,836,284,844,9)+balloons(66,884)+
     iceCream(214,912)+popcorn(242,914)+cottonCart(282,922)+donut(326,910)+
-    lolli(96,912,'#EC4899')+lolli(108,920,'#FDE047')+chips(78,928,'#DC2626',.8)+candy(58,906,'#F43F5E')+candy(92,938,'#A3E635')+
+    lolli(96,912,'#EC4899')+lolli(108,920,'#FDE047')+chips(112,948,'#DC2626',.8)+candy(72,900,'#F43F5E')+
     chips(204,940,'#FACC15',.75)+candy(230,944,'#22D3EE')+candy(316,930,'#F43F5E')+
-    person(262,940,{shirt:'#22D3EE',hair:'#1C1917',s:.75,carry:'es',d:24,t:5})+person(300,944,{shirt:'#F472B6',hijab:'#FDE047',s:.75,carry:'bag',d:-20,t:6,dl:2});
+    person(262,940,{shirt:'#22D3EE',hair:'#1C1917',s:.75,carry:'es',d:24,t:5})+person(300,944,{shirt:'#F472B6',hijab:'#FDE047',s:.75,carry:'bag',d:-20,t:6,dl:2})+papan(40,952,'Pulau Jajanan','Bongkar Kotak');
   // dermaga MULAI
   s += riak([180,1012],50,24,6) + island([180,1012],50,24,'#C9A27A','#7A5434',9);
   // rakit Timbangan Ajaib
