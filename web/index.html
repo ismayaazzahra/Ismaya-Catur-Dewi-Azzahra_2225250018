@@ -346,6 +346,84 @@ body.has-nav.map-mode .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px)
 .bx-lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:bxblink 4.4s infinite}
 @keyframes bxblink{0%,88%,100%{transform:scaleY(0)}91%,94%{transform:scaleY(1)}}
 .map-boxy .bx-armg{animation-duration:2s}
+/* seluruh badan: bernapas, memantul, bergoyang (memanjang saat naik, memipih saat mendarat) */
+.bx-whole{transform-box:view-box;transform-origin:160px 288px;animation:bxlife 2.8s ease-in-out infinite}
+@keyframes bxlife{
+  0%,100%{transform:translateY(0) scale(1,1) rotate(0)}
+  18%{transform:translateY(0) scale(1.04,.95) rotate(0)}
+  38%{transform:translateY(-9px) scale(.97,1.04) rotate(-2.5deg)}
+  56%{transform:translateY(0) scale(1.05,.94) rotate(0)}
+  76%{transform:translateY(-6px) scale(.98,1.03) rotate(2.5deg)}
+}
+.bx-shadow{transform-box:fill-box;transform-origin:center;animation:bxshadow 2.8s ease-in-out infinite}
+@keyframes bxshadow{0%,18%,56%,100%{transform:scaleX(1);opacity:.2}38%{transform:scaleX(.82);opacity:.12}76%{transform:scaleX(.88);opacity:.14}}
+.bx-blush{opacity:.0;animation:bxblush 2.8s ease-in-out infinite}
+@keyframes bxblush{0%,30%,100%{opacity:0}45%,60%{opacity:.35}}
+/* Bioskop Boxy */
+.video-card{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;text-align:left;width:100%;border:0;border-radius:16px;padding:12px;cursor:pointer;background:linear-gradient(135deg,#111827,#3B2412);color:#F9FAFB;box-shadow:0 4px 0 #0B0F19}
+.video-card b{display:block;font-size:18px;color:#FCD34D}
+.video-card small{display:block;font-size:14px;color:#E5E7EB}
+.video-card .rek{display:block;font-size:12px;font-weight:800;color:#FDE68A;margin-top:4px}
+.vc-art{position:relative;width:110px;height:86px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#FEF3C7,#F59E0B);display:grid;place-items:center;overflow:hidden}
+.boxy-anim.vc-boxy{width:74px;height:70px}
+.vc-play{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:#111827;color:#FCD34D;display:grid;place-items:center}
+.ep-tabs{display:flex;flex-direction:column;gap:6px}
+.ep{text-align:left;padding:10px 12px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:14px;cursor:pointer}
+.ep[aria-selected="true"]{border-color:var(--brand);box-shadow:inset 4px 0 0 var(--brand)}
+.vplayer{background:#111827;border-radius:16px;overflow:hidden;border:3px solid #3B2412}
+.vstage{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;color:#1C1917;background:radial-gradient(circle at 68% 30%,#FFFBEB,#FDE7C7 55%,#F5D0A0)}
+.vstage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:#E8C79A;border-top:3px solid #C9A27A}
+.boxy-anim.v-boxy{position:absolute;left:2%;bottom:5%;width:30%;height:auto;z-index:2}
+.vscene{position:absolute;inset:0;z-index:1}
+.v-el{position:absolute;transform:translate(-50%,0);animation:vIn .6s cubic-bezier(.2,1.2,.4,1) both}
+img.v-el{height:auto}
+@keyframes vIn{from{opacity:0;transform:translate(-50%,14px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.v-drop{animation-name:vDrop;animation-duration:.8s}
+@keyframes vDrop{from{opacity:0;transform:translate(-50%,-60px)}60%{opacity:1;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.v-slide{animation-name:vSlide;animation-duration:1.1s}
+@keyframes vSlide{from{opacity:0;transform:translate(-160%,10px) rotate(-12deg)}to{opacity:1;transform:translate(-50%,0)}}
+.v-empty{filter:grayscale(.35) brightness(1.05)}
+.v-title{font-family:var(--f-display);font-size:7cqw;line-height:1.1;white-space:nowrap;color:#7C2D12}
+.v-sub2{font-size:3.6cqw;font-weight:700;color:#57534E;white-space:nowrap}
+.v-scale{width:24%}
+.v-plat{height:1.4cqw;background:#9CA3AF;border-radius:3px;margin:0 10%}
+.v-lcd{background:#374151;border-radius:1.6cqw;padding:1.2cqw}
+.v-lcd small{display:block;font-size:2.3cqw;font-weight:800}
+.v-lcd b{display:block;background:#0B1220;color:#F9FAFB;border-radius:1cqw;font:800 3.8cqw ui-monospace,Consolas,monospace;padding:.6cqw 1.2cqw;text-align:right}
+.v-chip{font-size:3cqw;font-weight:800;padding:1cqw 2cqw;border-radius:2cqw;background:#FFFFFF;border:.6cqw solid #57534E;white-space:nowrap}
+.v-chip.v-bruto{border-color:#2563EB}.v-chip.v-netto{border-color:#16A34A}.v-chip.v-tara{border-color:#EA580C}.v-chip.v-harga{border-color:#7C3AED}
+.v-bar{left:64%;top:20%;width:58%}
+.v-bar-b{background:#2563EB;color:#FFFFFF;font-weight:800;font-size:3cqw;padding:1.4cqw;border-radius:1.4cqw;text-align:center}
+.v-bar-row{display:flex;gap:.8cqw;margin-top:1cqw}
+.v-seg{color:#FFFFFF;font-weight:800;font-size:3cqw;padding:1.4cqw .5cqw;border-radius:1.4cqw;text-align:center;white-space:nowrap;overflow:hidden;animation:vGrow 1s .5s both}
+.v-seg.v-netto{background:#16A34A}.v-seg.v-tara{background:#EA580C;min-width:14%}
+@keyframes vGrow{from{max-width:0;opacity:0}to{max-width:100%;opacity:1}}
+.v-eq{font-size:4.6cqw;font-weight:800;white-space:nowrap}
+.v-eq.big{font-size:6cqw}
+.v-tara-t{color:#C2410C}.v-netto-t{color:#15803D}
+.v-card{width:56%;background:#FFFFFF;border-radius:2cqw;padding:2cqw 3cqw;font-size:3.3cqw;line-height:1.45;box-shadow:0 1cqw 0 rgba(0,0,0,.1)}
+.v-card p{margin:0}.v-card ol{margin:0;padding-left:4cqw}
+.v-card.small{width:auto;text-align:center;white-space:nowrap}
+.v-warn,.v-ok{font-size:4.2cqw;font-weight:800;padding:1cqw 2.4cqw;border-radius:2cqw;white-space:nowrap}
+.v-warn{color:#B91C1C;background:#FEE2E2}.v-ok{color:#15803D;background:#DCFCE7}
+.v-step{font-size:3.4cqw;font-weight:800;background:#FFFFFF;border:.5cqw solid #B45309;padding:1.2cqw 1.8cqw;border-radius:2cqw;white-space:nowrap}
+.v-arrow{font-size:5cqw;font-weight:900;color:#B45309}
+.vbig{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);z-index:3;width:16cqw;height:16cqw;border-radius:50%;border:0;background:rgba(17,24,39,.82);color:#FCD34D;display:grid;place-items:center;cursor:pointer}
+.vsub{background:#111827;color:#F9FAFB;font-size:16px;line-height:1.45;padding:10px 14px;min-height:48px;text-align:center}
+.vctrl{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#1F2937}
+.vctrl button{min-width:44px;height:44px;border-radius:10px;border:0;background:transparent;color:#F9FAFB;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+.vctrl .vplay{background:#F59E0B;color:#111827;border-radius:50%;min-width:48px;height:48px}
+.vctrl button[aria-pressed="false"]{opacity:.45}
+.vdots{flex:1;display:flex;gap:4px;justify-content:center;min-width:0}
+.vctrl .vdots button{min-width:0;width:100%;max-width:30px;height:32px;position:relative;background:transparent}
+.vctrl .vdots button::before{content:"";position:absolute;left:0;right:0;top:12px;height:8px;border-radius:4px;background:#4B5563}
+.vctrl .vdots button.done::before{background:#9CA3AF}
+.vctrl .vdots button.on::before{background:#FCD34D}
+/* air & pulau */
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 3.2s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.96);opacity:.55}100%{transform:scale(1.12);opacity:0}}
+.isle{animation:isle 5s ease-in-out infinite alternate}
+@keyframes isle{to{transform:translateY(-3px)}}
 
 /* latar lembut untuk Main, Hadiah, Profil */
 body.bg-arena,body.bg-hadiah,body.bg-profil,body.map-mode{min-height:100vh;min-height:100dvh}
@@ -770,11 +848,15 @@ Object.assign(IMG,{'boxy-body':'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU
 /* Maskot Boxy beranimasi: badan + lengan terpisah (melambai) + kelopak mata (berkedip).
    Koordinat mengikuti gambar asli 320x291. */
 function boxyArt(cls, label){
-  return '<svg class="boxy-anim '+(cls||'')+'" viewBox="0 0 320 291" '+(label ? 'role="img" aria-label="'+label+'"' : 'aria-hidden="true"')+'>'+
+  return '<svg class="boxy-anim '+(cls||'')+'" viewBox="0 0 320 300" '+(label ? 'role="img" aria-label="'+label+'"' : 'aria-hidden="true"')+'>'+
+    '<ellipse class="bx-shadow" cx="160" cy="290" rx="92" ry="8" fill="#000" opacity=".18"/>'+
+    '<g class="bx-whole">'+
     '<g class="bx-armg"><image href="'+IMG['boxy-arm']+'" width="320" height="291"/></g>'+
     '<image href="'+IMG['boxy-body']+'" width="320" height="291"/>'+
     '<g class="bx-lid"><ellipse cx="110" cy="141" rx="15" ry="16" fill="#A35A3A"/><path d="M96 147 Q110 155 124 147" fill="none" stroke="#3B1F1A" stroke-width="3" stroke-linecap="round"/></g>'+
     '<g class="bx-lid"><ellipse cx="177" cy="146" rx="15" ry="17" fill="#A35A3A"/><path d="M163 152 Q177 160 191 152" fill="none" stroke="#3B1F1A" stroke-width="3" stroke-linecap="round"/></g>'+
+    '<g class="bx-blush"><ellipse cx="100" cy="168" rx="13" ry="7" fill="#FB7185"/><ellipse cx="196" cy="172" rx="13" ry="7" fill="#FB7185"/></g>'+
+    '</g>'+
   '</svg>';
 }
 const AVATARS = [
@@ -808,7 +890,8 @@ const BADGES = [
   {id:'kupas', nama:'Pengupas Handal', ket:'Benar 5 dari 5 di Tear the Tara.', av:'av-kuas', ok:()=>(store.best.tear||0)>=5},
   {id:'detektif', nama:'Detektif Hebat', ket:'Pecahkan semua kasus.', av:'av-ninja', ok:()=>(store.kasus||[]).length>=KASUS.length},
   {id:'kamus', nama:'Kamus Berjalan', ket:'Benar 10 di Sortir Istilah.', av:'av-musik', ok:()=>(store.best.sortir||0)>=10},
-  {id:'kolektor', nama:'Kolektor', ket:'Punya 12 avatar.', av:'av-pelangi', ok:()=>AVATARS.filter(a=>ownsAvatar(a.id)).length>=12}
+  {id:'kolektor', nama:'Kolektor', ket:'Punya 12 avatar.', av:'av-pelangi', ok:()=>AVATARS.filter(a=>ownsAvatar(a.id)).length>=12},
+  {id:'penonton', nama:'Penonton Setia', ket:'Tonton 3 video Bioskop Boxy.', av:'av-bintang', ok:()=>(store.videoDone||[]).length>=3}
 ];
 function claimBadges(){
   store.badgeSeen = store.badgeSeen || [];
@@ -862,7 +945,7 @@ function giftSVG(open){
 
 /* utilitas permainan */
 let gameRAF = 0, gameTimers = [];
-function stopGames(){ cancelAnimationFrame(gameRAF); gameRAF = 0; gameTimers.forEach(clearTimeout); gameTimers = []; }
+function stopGames(){ cancelAnimationFrame(gameRAF); gameRAF = 0; gameTimers.forEach(clearTimeout); gameTimers = []; try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} }
 function later(fn, ms){ gameTimers.push(setTimeout(fn, ms)); }
 const rint = (a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick = a=>a[Math.floor(Math.random()*a.length)];
@@ -891,7 +974,7 @@ function gameOver(o){
 }
 
 /* menu bawah & navigasi */
-const PARENT = {bongkar:'home', kamus:'home', contoh:'home', latihan:'home', misi:'home', alat:'hadiah', pack:'arena', tear:'arena', detektif:'arena', sortir:'arena'};
+const PARENT = {bongkar:'home', kamus:'home', contoh:'home', latihan:'home', misi:'home', alat:'hadiah', pack:'arena', tear:'arena', detektif:'arena', sortir:'arena', video:'arena'};
 const TOP = ['home','arena','tutor','hadiah','profil'];
 const MUSIC_ON = ['masuk','home','arena','hadiah','profil','pack','tear','detektif','sortir'];
 const bnav = document.getElementById('bnav');
@@ -913,6 +996,8 @@ const GAMES = [
 screens.arena = function(){
   app.innerHTML = '<h2 class="ttl">Arena Mini-Game</h2><p class="lead">Main sambil latihan. Kumpulkan koin dan lencana!</p>'+
     '<div class="wallet sm"><span>Koinmu</span><b>'+saldo()+'</b></div>'+
+    '<button class="video-card" data-g="video"><span class="vc-art">'+boxyArt('vc-boxy')+'<span class="vc-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></span>'+
+      '<span><b>Bioskop Boxy</b><small>Video pembelajaran bruto, netto, tara dengan narasi suara AI.</small><span class="rek">'+(store.videoDone||[]).length+'/'+VIDEO.length+' video ditonton</span></span></button>'+
     '<div class="games">'+GAMES.map(g=>'<button class="game-card" data-g="'+g.id+'"><span class="art" style="background:'+g.bg+'"><img src="'+IMG[g.art]+'" alt=""></span><span><b>'+g.nama+'</b><small>'+g.ket+'</small><span class="rek">Rekor: '+g.best()+'</span></span></button>').join('')+'</div>';
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick = ()=>go(b.dataset.g));
 };
@@ -1295,6 +1380,136 @@ async function kirimTutor(teks){
   }
 }
 
+/* ================= BIOSKOP BOXY: video pembelajaran animasi + narasi suara AI (text-to-speech) =================
+   Adegan digambar di aplikasi (offline). Narasi dibacakan suara sintetis id-ID dari perangkat.
+   Tiap adegan maju setelah narasinya selesai; siswa bisa jeda, ulang, dan pilih adegan. */
+const vImg = (k, l, t, w, extra)=>'<img class="v-el '+(extra||'')+'" src="'+IMG[k]+'" alt="" style="left:'+l+'%;top:'+t+'%;width:'+w+'%">';
+const vTx = (html, l, t, cls, delay)=>'<div class="v-el '+(cls||'')+'" style="left:'+l+'%;top:'+t+'%;animation-delay:'+(delay||0)+'s">'+html+'</div>';
+const vScale = (l, t, lbl, val, col, delay)=>'<div class="v-el v-scale" style="left:'+l+'%;top:'+t+'%;animation-delay:'+(delay||0)+'s"><div class="v-plat"></div><div class="v-lcd"><small style="color:'+col+'">'+lbl+'</small><b>'+val+'</b></div></div>';
+const vChip = (txt, k, l, t, delay)=>vTx(txt, l, t, 'v-chip v-'+k, delay);
+const vBar = (n, t, ln, lt, delay)=>'<div class="v-el v-bar" style="animation-delay:'+(delay||0)+'s"><div class="v-bar-b">Bruto</div><div class="v-bar-row"><div class="v-seg v-netto" style="width:'+n+'%">'+ln+'</div><div class="v-seg v-tara" style="width:'+t+'%">'+lt+'</div></div></div>';
+const VIDEO = [
+  {id:'v1', judul:'Apa itu Bruto, Netto, Tara?', adegan:[
+    {sub:'Halo! Aku Boxy. Hari ini kita belajar berat barang dan kemasannya.', say:'Halo! Aku Boxy. Hari ini kita belajar tentang berat suatu barang dan kemasannya.',
+     v:()=>vTx('Bruto, Netto, Tara', 62, 30, 'v-title')+vTx('Berat barang &amp; kemasannya', 62, 52, 'v-sub2', .4)},
+    {sub:'Sebungkus keripik ditimbang bersama bungkusnya: 80 g. Ini bruto.', say:'Lihat sebungkus keripik ini. Ditimbang bersama bungkusnya, beratnya delapan puluh gram. Berat semuanya ini disebut bruto.',
+     v:()=>vImg('keripik-wadah', 52, 10, 20, 'v-drop')+vScale(62, 62, 'BRUTO', '80 g', '#60A5FA', .5)+vChip('Bruto = semuanya', 'bruto', 84, 30, 1)},
+    {sub:'Isinya dikeluarkan. Berat isinya saja 75 g. Ini netto.', say:'Sekarang isinya kita keluarkan. Berat isinya saja tujuh puluh lima gram. Ini disebut netto, atau berat bersih.',
+     v:()=>vImg('keripik-isi', 62, 22, 26, 'v-slide')+vScale(75, 62, 'NETTO', '75 g', '#4ADE80', .6)+vChip('Netto = isinya', 'netto', 42, 30, 1)},
+    {sub:'Bungkus kosongnya 5 g. Berat kemasan ini disebut tara.', say:'Bungkus kosongnya beratnya lima gram. Berat kemasan ini disebut tara.',
+     v:()=>vImg('keripik-wadah', 55, 14, 16, 'v-drop v-empty')+vScale(63, 62, 'TARA', '5 g', '#FB923C', .5)+vChip('Tara = bungkusnya', 'tara', 85, 30, 1)},
+    {sub:'Jadi, bruto = netto + tara. 80 = 75 + 5.', say:'Jadi, bruto sama dengan netto ditambah tara. Delapan puluh sama dengan tujuh puluh lima ditambah lima.',
+     v:()=>vBar(84, 16, '75 g', '5 g', .2)+vTx('80 = 75 + 5', 64, 70, 'v-eq', 1.2)},
+    {sub:'Ingat: bruto paling besar. Cari bagian, kurangi. Cari keseluruhan, jumlahkan.', say:'Ingat ya. Bruto selalu paling besar. Mencari bagian, kita kurangi. Mencari keseluruhan, kita jumlahkan.',
+     v:()=>vTx('<ol><li>Bruto selalu <b>paling besar</b></li><li>Cari netto/tara → <b>kurangi</b></li><li>Cari bruto → <b>jumlahkan</b></li></ol>', 64, 20, 'v-card')}
+  ]},
+  {id:'v2', judul:'Persen Tara Selalu dari Bruto', adegan:[
+    {sub:'Sekarung beras: bruto 50 kg. Taranya 2%.', say:'Sekarang, sekarung beras. Brutonya lima puluh kilogram. Taranya dua persen.',
+     v:()=>vImg('beras-wadah', 52, 8, 18, 'v-drop')+vScale(61, 62, 'BRUTO', '50 kg', '#60A5FA', .5)+vChip('Tara 2%', 'tara', 84, 30, 1)},
+    {sub:'Persen tara selalu dihitung dari bruto. Bruto = 100%.', say:'Persen tara selalu dihitung dari bruto. Bruto kita anggap seratus persen.',
+     v:()=>vBar(98, 2, '98%', '2%', .2)+vTx('Bruto = 100%', 64, 70, 'v-eq', 1)},
+    {sub:'Tara = 2% × 50 kg = 1 kg.', say:'Dua persen dari lima puluh kilogram adalah satu kilogram. Itulah taranya.',
+     v:()=>vTx('Tara = 2% × 50 kg', 64, 28, 'v-eq')+vTx('= <b class="v-tara-t">1 kg</b>', 64, 50, 'v-eq big', .8)},
+    {sub:'Netto = 50 − 1 = 49 kg.', say:'Nettonya, lima puluh dikurangi satu, sama dengan empat puluh sembilan kilogram.',
+     v:()=>vBar(94, 6, '49 kg', '1 kg', .2)+vTx('Netto = 50 − 1 = <b class="v-netto-t">49 kg</b>', 64, 70, 'v-eq', .9)},
+    {sub:'Hati-hati! 2% bukan 2 kg. Jangan hitung persen dari netto.', say:'Hati-hati! Dua persen bukan dua kilogram. Dan jangan menghitung persen dari netto.',
+     v:()=>vTx('✗ 2% ≠ 2 kg', 64, 26, 'v-warn')+vTx('✗ persen dari netto', 64, 50, 'v-warn', .6)+vTx('✓ persen dari bruto', 64, 74, 'v-ok', 1.2)}
+  ]},
+  {id:'v3', judul:'Soal Cerita: Beras Bu Sari', adegan:[
+    {sub:'Bu Sari membeli 2 karung beras. Tiap karung 50 kg. Tara 2%. Harga Rp12.000 per kg.', say:'Bu Sari membeli dua karung beras. Setiap karung tertulis lima puluh kilogram. Toko memotong berat karung dua persen. Harga beras dua belas ribu rupiah per kilogram.',
+     v:()=>vTx('<p>Bu Sari membeli <b>2</b> karung beras.</p><p>Tiap karung <b>50 kg</b>.</p><p>Tara <b>2%</b> dari bruto.</p><p>Harga <b>Rp12.000</b>/kg.</p>', 64, 14, 'v-card')},
+    {sub:'1. Pahami: beri label setiap angka.', say:'Langkah pertama, pahami. Beri label setiap angka. Lima puluh kilogram itu bruto. Dua persen itu persen tara.',
+     v:()=>vChip('50 kg → Bruto', 'bruto', 64, 18, .2)+vChip('2% → Tara', 'tara', 64, 40, .7)+vChip('Rp12.000 → Harga', 'harga', 64, 62, 1.2)},
+    {sub:'2. Rencanakan: cari tara, lalu netto, lalu harga.', say:'Kedua, rencanakan. Kita cari tara dulu, lalu netto, lalu harganya.',
+     v:()=>vTx('Tara', 44, 42, 'v-step', .1)+vTx('→', 56, 42, 'v-arrow', .4)+vTx('Netto', 66, 42, 'v-step', .6)+vTx('→', 78, 42, 'v-arrow', .9)+vTx('Harga', 88, 42, 'v-step', 1.1)},
+    {sub:'3. Hitung: tara 1 kg/karung, netto 98 kg, bayar Rp1.176.000.', say:'Ketiga, hitung. Tara satu karung satu kilogram. Netto dua karung sembilan puluh delapan kilogram. Bayarnya sembilan puluh delapan kali dua belas ribu, yaitu satu juta seratus tujuh puluh enam ribu rupiah.',
+     v:()=>vTx('<p>Tara = 2% × 50 = 1 kg</p><p>Netto = 2 × 49 = 98 kg</p><p>Bayar = 98 × 12.000</p><p>= <b>Rp1.176.000</b></p>', 64, 14, 'v-card')},
+    {sub:'4. Cek: netto < bruto, wajar. 5. Tafsirkan: Bu Sari membayar Rp1.176.000.', say:'Keempat, cek. Netto lebih kecil dari bruto, jadi wajar. Terakhir, tafsirkan. Bu Sari membayar satu juta seratus tujuh puluh enam ribu rupiah.',
+     v:()=>vTx('✓ 98 kg &lt; 100 kg', 64, 26, 'v-ok')+vTx('Bu Sari membayar<br><b>Rp1.176.000</b>', 64, 54, 'v-card small', .8)},
+    {sub:'Sekarang giliranmu! Coba latihan di peta petualangan, ya.', say:'Sekarang giliranmu! Coba latihan di peta petualangan, ya.',
+     v:()=>vTx('Giliranmu!', 62, 32, 'v-title')+vTx('Ayo ke peta petualangan', 62, 56, 'v-sub2', .4)}
+  ]}
+];
+let vSuara = true, vCC = true;
+function pilihSuaraID(){
+  try{ const vs = speechSynthesis.getVoices(); return vs.find(v=>/^id(-|_)?ID/i.test(v.lang)) || vs.find(v=>/^id/i.test(v.lang)) || null; }catch(e){ return null; }
+}
+screens.video = function(){
+  let ep = 0, sc = 0, main = false, timer = 0;
+  const bisaSuara = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  app.innerHTML = '<p class="eyebrow">Video pembelajaran</p><h2 class="ttl">Bioskop Boxy</h2>'+
+    '<p class="lead">Tonton animasinya. Boxy menjelaskan dengan suara AI.</p>'+
+    '<div class="ep-tabs" role="tablist"></div>'+
+    '<div class="vplayer"><div class="vstage" id="vs">'+boxyArt('v-boxy')+'<div class="vscene" id="vscene"></div><button class="vbig" id="vBig" aria-label="Putar video"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>'+
+      '<div class="vsub" id="vsub" aria-live="polite"></div>'+
+      '<div class="vctrl"><button id="vPrev" aria-label="Adegan sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 18V6z" fill="currentColor"/></svg></button>'+
+      '<button id="vPlay" class="vplay" aria-label="Putar"></button>'+
+      '<button id="vNext" aria-label="Adegan berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" fill="currentColor"/></svg></button>'+
+      '<div class="vdots" id="vdots"></div>'+
+      '<button id="vCC" aria-pressed="true" aria-label="Subtitle">CC</button><button id="vVoice" aria-pressed="true" aria-label="Suara narasi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></div>'+
+    '<p class="cap">Narasi memakai suara sintetis (AI text-to-speech) dari HP-mu. Jika tidak ada suara, baca subtitlenya.</p>';
+  const $ = s=>app.querySelector(s);
+  const ikonPlay = ()=>main ? '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+  function tampil(){
+    const e = VIDEO[ep], a = e.adegan[sc];
+    $('#vscene').innerHTML = a.v();
+    $('#vsub').textContent = vCC ? a.sub : '';
+    $('#vsub').hidden = !vCC;
+    $('#vdots').innerHTML = e.adegan.map((_,i)=>'<button class="'+(i===sc?'on':(i<sc?'done':''))+'" data-sc="'+i+'" aria-label="Adegan '+(i+1)+'"></button>').join('');
+    app.querySelectorAll('[data-sc]').forEach(b=>b.onclick = ()=>{ sc = +b.dataset.sc; mulaiAdegan(); });
+    app.querySelectorAll('[data-ep]').forEach(b=>b.setAttribute('aria-selected', String(+b.dataset.ep===ep)));
+    $('#vPlay').innerHTML = ikonPlay(); $('#vPlay').setAttribute('aria-label', main ? 'Jeda' : 'Putar');
+    $('#vBig').hidden = main || sc>0;
+    $('#vs').classList.toggle('playing', main);
+  }
+  function hentiSuara(){ clearTimeout(timer); try{ if(bisaSuara) speechSynthesis.cancel(); }catch(e){} }
+  function selesaiAdegan(){
+    if(!main) return;
+    const e = VIDEO[ep];
+    if(sc < e.adegan.length-1){ timer = setTimeout(()=>{ sc++; mulaiAdegan(); }, 700); }
+    else { main = false; tampil(); tamatEpisode(); }
+  }
+  function mulaiAdegan(){
+    hentiSuara(); tampil();
+    if(!main) return;
+    const a = VIDEO[ep].adegan[sc];
+    const cadangan = ()=>{ timer = setTimeout(selesaiAdegan, Math.max(3500, a.say.split(/\s+/).length*430)); };
+    if(!vSuara || !bisaSuara) return cadangan();
+    try{
+      const u = new SpeechSynthesisUtterance(a.say);
+      u.lang = 'id-ID'; u.rate = .95; u.pitch = 1.15;
+      const v = pilihSuaraID(); if(v) u.voice = v;
+      let beres = false; const akhir = ()=>{ if(beres) return; beres = true; clearTimeout(jaga); selesaiAdegan(); };
+      u.onend = akhir; u.onerror = akhir;
+      const jaga = setTimeout(akhir, Math.max(9000, a.say.length*140));
+      speechSynthesis.speak(u);
+    }catch(e){ cadangan(); }
+  }
+  function tamatEpisode(){
+    const e = VIDEO[ep];
+    const baru = !(store.videoDone||[]).includes(e.id);
+    if(baru){ store.videoDone = (store.videoDone||[]).concat(e.id); addKoin(10); }
+    celebrate({eyebrow:'Video selesai!', judul:e.judul, pesan: ep<VIDEO.length-1 ? 'Lanjut ke video berikutnya?' : 'Kamu sudah menonton semua video.', koin: baru ? 10 : 0, badges: claimBadges(),
+      tombol: ep<VIDEO.length-1 ? 'Video berikutnya' : 'Selesai', onClose: ()=>{
+        if(screen!=='video') return;
+        tabs();
+        if(ep<VIDEO.length-1){ ep++; sc = 0; main = true; mulaiAdegan(); } else tampil();
+      }});
+  }
+  function tabs(){
+    $('.ep-tabs').innerHTML = VIDEO.map((v,i)=>'<button role="tab" class="ep" data-ep="'+i+'" aria-selected="'+(i===ep)+'">'+(i+1)+'. '+v.judul+((store.videoDone||[]).includes(v.id)?' <span class="pill done">Ditonton</span>':'')+'</button>').join('');
+    app.querySelectorAll('[data-ep]').forEach(b=>b.onclick = ()=>{ ep = +b.dataset.ep; sc = 0; main = false; hentiSuara(); tampil(); });
+  }
+  const putar = ()=>{ main = !main; if(main){ sfx('click'); mulaiAdegan(); } else { hentiSuara(); tampil(); } };
+  $('#vPlay').onclick = putar; $('#vBig').onclick = putar;
+  $('#vPrev').onclick = ()=>{ sc = Math.max(0, sc-1); mulaiAdegan(); };
+  $('#vNext').onclick = ()=>{ const n = VIDEO[ep].adegan.length; if(sc < n-1){ sc++; mulaiAdegan(); } };
+  $('#vCC').onclick = ()=>{ vCC = !vCC; $('#vCC').setAttribute('aria-pressed', String(vCC)); tampil(); };
+  $('#vVoice').onclick = ()=>{ vSuara = !vSuara; $('#vVoice').setAttribute('aria-pressed', String(vSuara)); if(!vSuara) hentiSuara(); if(main) mulaiAdegan(); };
+  if(bisaSuara){ try{ speechSynthesis.getVoices(); }catch(e){} }
+  tabs(); tampil();
+};
+
 /* MASUK / DAFTAR */
 const AVA = AVATARS.filter(a=>a.harga===0 && !a.lencana).map(a=>[a.id, a.nama]);
 function progressOf(s){ const keep = store; store = s; const d = doneCount(); store = keep; return d; }
@@ -1364,8 +1579,18 @@ const STEPS = [
   {id:'misi', nama:'Dermaga Paket', modul:'Misi Literasi', tugas:'Bantu Bu Sari menghitung belanjaannya.', done:()=>store.misi}
 ];
 function doneCount(){ let c=0; for(const s of STEPS){ if(s.done()) c++; else break; } return c; }
-const MAP_W = 360, MAP_H = 1060;
-const PTS = [[180,1010],[125,880],[235,720],[125,560],[235,400],[125,240],[180,140]];
+const MAP_W = 360, MAP_H = 1700;
+// titik jalur: dermaga MULAI → Jajanan → Hutan → Pasar → Gudang → Dermaga Paket → Harta Karun
+const PTS = [[200,1655],[160,1500],[228,1296],[132,1010],[228,705],[118,392],[219,104]];
+// ilustrasi pulau (web/img/pulau-*.png): posisi & lebar dalam satuan peta
+const PULAU = [
+  {img:'harta',   x:40,  y:18,   w:280, h:208},
+  {img:'dermaga', x:8,   y:268,  w:300, h:192},
+  {img:'gudang',  x:110, y:500,  w:250, h:319},
+  {img:'pasar',   x:4,   y:858,  w:250, h:297},
+  {img:'hutan',   x:70,  y:1196, w:290, h:184},
+  {img:'jajanan', x:2,   y:1415, w:300, h:154}
+];
 function segD(i){ const a=PTS[i], b=PTS[i+1], my=(a[1]+b[1])/2; return ' C '+a[0]+' '+my+', '+b[0]+' '+my+', '+b[0]+' '+b[1]; }
 function trailD(n){ let d='M '+PTS[0][0]+' '+PTS[0][1]; for(let i=0;i<n;i++) d+=segD(i); return d; }
 function rnd(i){ const x=Math.sin(i*12.9898+4.1)*43758.5453; return x-Math.floor(x); }
@@ -1411,48 +1636,87 @@ function scaleIcon(x,gy){
   return '<rect x="'+(x-13)+'" y="'+(gy-6)+'" width="26" height="6" rx="2" fill="#4B5563"/><rect x="'+(x-2)+'" y="'+(gy-20)+'" width="4" height="14" fill="#6B7280"/><ellipse cx="'+x+'" cy="'+(gy-21)+'" rx="15" ry="4" fill="#9CA3AF" stroke="#374151" stroke-width="1"/>'+sack(x,gy-23,.6);
 }
 function svgImg(key,x,y,w,h){ return '<image href="'+IMG[key]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet"/>'; }
+/* tekstur kilau air (caustic), dibuat sekali di canvas dan bisa diulang tanpa sambungan */
+let _caust = null;
+function causticURL(){
+  if(_caust) return _caust;
+  try{
+    const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d'); g.lineCap = 'round';
+    let seed = 11; const r = ()=>{ seed = (seed*9301+49297)%233280; return seed/233280; };
+    for(let i=0;i<60;i++){
+      const x = r()*S, y = r()*S, len = 16+r()*34, ang = r()*Math.PI*2, w = .8+r()*2.4, bx = (r()-.5)*18, by = (r()-.5)*18, a = .25+r()*.45;
+      g.strokeStyle = 'rgba(200,250,255,'+a.toFixed(2)+')'; g.lineWidth = w;
+      for(const ox of [-S,0,S]) for(const oy of [-S,0,S]){
+        const x0 = x+ox, y0 = y+oy;
+        g.beginPath(); g.moveTo(x0,y0);
+        g.quadraticCurveTo(x0+Math.cos(ang)*len*.5+bx, y0+Math.sin(ang)*len*.5+by, x0+Math.cos(ang)*len, y0+Math.sin(ang)*len);
+        g.stroke();
+      }
+    }
+    _caust = c.toDataURL();
+  }catch(e){ _caust = ''; }
+  return _caust;
+}
+const IKAN = [
+  {d:'M330 300 C 362 360, 362 450, 330 480 C 300 450, 300 360, 330 300 Z', dur:22, s:1},
+  {d:'M30 560 C 0 620, 10 720, 40 780 C 70 720, 70 620, 30 560 Z', dur:26, s:.8},
+  {d:'M320 900 C 360 980, 340 1080, 300 1140 C 280 1060, 290 960, 320 900 Z', dur:24, s:1.1},
+  {d:'M24 1180 C 0 1240, 20 1330, 50 1380 C 70 1320, 60 1230, 24 1180 Z', dur:20, s:.7},
+  {d:'M330 1420 C 360 1480, 350 1560, 310 1600 C 290 1540, 300 1470, 330 1420 Z', dur:18, s:.9},
+  {d:'M60 230 C 20 260, 10 300, 40 250 C 70 210, 110 220, 60 230 Z', dur:16, s:.6},
+  {d:'M150 1600 C 220 1580, 300 1620, 340 1680 C 260 1690, 190 1660, 150 1600 Z', dur:28, s:.9}
+];
 function mapSVG(allDone){
-  let s = '<svg viewBox="0 0 '+MAP_W+' '+MAP_H+'" role="img" aria-label="Peta petualangan: lima pulau menuju Kotak Misteri">'+
-    '<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B3B47"/><stop offset=".5" stop-color="#0F5866"/><stop offset="1" stop-color="#0B3B47"/></linearGradient>'+
+  const diam = reducedMotion();
+  const cu = causticURL();
+  const pola = (id, size, dur, arah)=> '<pattern id="'+id+'" width="'+size+'" height="'+size+'" patternUnits="userSpaceOnUse"><image href="'+cu+'" width="'+size+'" height="'+size+'"/>'+
+    (diam ? '' : '<animateTransform attributeName="patternTransform" type="translate" from="0 0" to="'+(arah*size)+' '+size+'" dur="'+dur+'s" repeatCount="indefinite"/>')+'</pattern>';
+  let s = '<svg viewBox="0 0 '+MAP_W+' '+MAP_H+'" role="img" aria-label="Peta petualangan: lima pulau menuju Pulau Harta Karun">'+
+    '<defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A5566"/><stop offset=".35" stop-color="#0E7487"/><stop offset=".7" stop-color="#0B5F72"/><stop offset="1" stop-color="#084656"/></linearGradient>'+
+    '<radialGradient id="seaLight" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#5EEAD4" stop-opacity=".22"/><stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/></radialGradient>'+
     '<radialGradient id="shine"><stop offset="0" stop-color="#FDE68A" stop-opacity=".9"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></radialGradient>'+
-    '<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+
+    '<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+    (cu ? pola('cA',150,34,1) + pola('cB',210,46,-1) : '')+'</defs>'+
     '<rect width="'+MAP_W+'" height="'+MAP_H+'" fill="url(#sea)"/>';
-  for(let i=0;i<46;i++){
-    const x=rnd(i)*340+10, y=rnd(i+99)*1040+10;
-    s += '<path class="wave" style="animation-delay:-'+(rnd(i+7)*4).toFixed(2)+'s" d="M'+x.toFixed(0)+' '+y.toFixed(0)+' q5 -4 10 0 t10 0" fill="none" stroke="#7DD3DC" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>';
+  // pantulan cahaya dari permukaan (bercak terang besar)
+  for(let i=0;i<7;i++) s += '<ellipse cx="'+(rnd(i+40)*360).toFixed(0)+'" cy="'+(rnd(i+70)*1700).toFixed(0)+'" rx="'+(90+rnd(i+3)*80).toFixed(0)+'" ry="'+(60+rnd(i+5)*60).toFixed(0)+'" fill="url(#seaLight)"/>';
+  // kilau air bergerak (dua lapis berlawanan arah)
+  if(cu) s += '<rect width="'+MAP_W+'" height="'+MAP_H+'" fill="url(#cA)" opacity=".28"/><rect width="'+MAP_W+'" height="'+MAP_H+'" fill="url(#cB)" opacity=".18"/>';
+  // bayangan ikan berenang (tidak ditampilkan jika gerakan dikurangi)
+  if(!diam) IKAN.forEach((f,i)=>{
+    s += '<g opacity=".32"><g>'+
+      '<animateMotion dur="'+f.dur+'s" repeatCount="indefinite" rotate="auto" path="'+f.d+'" begin="-'+(i*3)+'s"/>'+
+      '<g transform="scale('+f.s+') rotate(180)"><path d="M-14 0 C -8 -6, 6 -6, 12 0 C 6 6, -8 6, -14 0 Z" fill="#03252D"/>'+
+      '<path d="M11 0 L20 -6 L18 0 L20 6 Z" fill="#03252D"><animateTransform attributeName="transform" type="rotate" values="-14 12 0;14 12 0;-14 12 0" dur=".7s" repeatCount="indefinite"/></path></g>'+
+    '</g></g>';
+  });
+  // garis ombak kecil
+  for(let i=0;i<70;i++){
+    const x = rnd(i)*340+10, y = rnd(i+99)*1680+10;
+    s += '<path class="wave" style="animation-delay:-'+(rnd(i+7)*4).toFixed(2)+'s" d="M'+x.toFixed(0)+' '+y.toFixed(0)+' q5 -4 10 0 t10 0" fill="none" stroke="#B9F3F8" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round"/>';
   }
-  // pulau dari atas ke bawah (yang bawah tampak di depan)
-  s += island([180,108],112,58,'#CDB8F2','#6E5AA8',6);
-  s += island([195,246],150,70,'#D9B48A','#7A5434',5) + kraft(232,250,11) + kraft(258,256,11) + kraft(246,236,9) + kraft(300,250,8);
-  s += island([165,406],150,70,'#A9C1CF','#5F7B8C',4) + can(58,402,'#DC2626') + can(74,404,'#2563EB') + can(66,386,'#F59E0B') + cube(118,412,13,'#C08A55','#8E5F33','#734A26') + can(152,404,'#16A34A');
-  s += island([195,566],150,70,'#E8C766','#A9782F',3) + svgImg('beras-wadah',206,532,30,40) + sack(250,575) + sack(240,556,.85) + scaleIcon(300,572);
-  s += island([165,726],150,70,'#8CC56B','#4F7A3A',2) + tree(52,712) + tree(150,700) + signp(78,742,'#2563EB','BRUTO') + signp(112,736,'#16A34A','NETTO') + signp(146,746,'#EA580C','TARA');
-  s += island([195,886],150,70,'#F2C48D','#B5653A',1) + svgImg('keripik-wadah',208,832,32,36) + svgImg('permen-wadah',244,828,32,36) + svgImg('gula-wadah',282,830,28,38) + svgImg('keripik-isi',236,872,40,24);
-  s += island([180,1012],50,24,'#C9A27A','#7A5434',9);
-  // rakit Timbangan Ajaib (Alat Hitung)
-  s += '<path d="M278 652 L334 652 L330 664 L282 664Z" fill="#7A4A23" stroke="#3B2412" stroke-width="1.2"/><path d="M284 652 L284 664 M296 652 L296 664 M308 652 L308 664 M320 652 L320 664" stroke="#3B2412" stroke-width=".8"/>' + scaleIcon(306,652);
-  // perahu
-  s += '<path d="M300 318 L344 318 L336 330 L308 330Z" fill="#7A4A23" stroke="#3B2412" stroke-width="1.2"/>' + kraft(322,318,7);
-  // jalan kayu
+  // jembatan kayu (di bawah pulau, jadi hanya terlihat di atas air)
   const full = trailD(6);
-  s += '<path d="'+full+'" fill="none" stroke="#3B2412" stroke-width="20" stroke-linecap="round"/>'+
-       '<path d="'+full+'" fill="none" stroke="#B07A45" stroke-width="15" stroke-dasharray="6 2"/>'+
+  s += '<path d="'+full+'" fill="none" stroke="#3B2412" stroke-width="22" stroke-linecap="round"/>'+
+       '<path d="'+full+'" fill="none" stroke="#B07A45" stroke-width="17" stroke-dasharray="7 2"/>'+
        '<path d="'+full+'" fill="none" stroke="#FFF4E0" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>'+
-       '<path id="prog" d="'+full+'" fill="none" stroke="#FCD34D" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>'+
+       '<path id="prog" d="'+full+'" fill="none" stroke="#FCD34D" stroke-width="7" stroke-linecap="round" filter="url(#glow)"/>'+
        '<path id="full" d="'+full+'" fill="none" stroke="none"/>';
-  // Kotak Misteri
+  // dermaga MULAI
+  s += island([200,1662],52,22,'#C9A27A','#7A5434',9);
+  // pulau: bayangan di air, riak, lalu ilustrasi yang sedikit mengapung
+  PULAU.forEach((p,i)=>{
+    const cx = p.x+p.w/2, by = p.y+p.h*.86;
+    s += '<ellipse cx="'+cx+'" cy="'+(by+6)+'" rx="'+(p.w*.46)+'" ry="'+(p.h*.13)+'" fill="#03252D" opacity=".35"/>'+
+      '<ellipse class="ripple" style="animation-delay:-'+(i*.7)+'s" cx="'+cx+'" cy="'+by+'" rx="'+(p.w*.47)+'" ry="'+(p.h*.13)+'" fill="none" stroke="#CFFAFE" stroke-width="2.4"/>'+
+      '<ellipse class="ripple" style="animation-delay:-'+(i*.7+1.6)+'s" cx="'+cx+'" cy="'+by+'" rx="'+(p.w*.47)+'" ry="'+(p.h*.13)+'" fill="none" stroke="#CFFAFE" stroke-width="2"/>'+
+      '<image class="isle" style="animation-delay:-'+(i*.9)+'s" href="img/pulau-'+p.img+'.png" x="'+p.x+'" y="'+p.y+'" width="'+p.w+'" height="'+p.h+'" preserveAspectRatio="xMidYMid meet"/>';
+  });
+  // Pulau Harta Karun terbuka: sinar & kilau
   if(allDone){
-    s += '<circle cx="180" cy="96" r="70" fill="url(#shine)" class="shine"/>'+
-      cube(180,140,30,'#E2BE8F','#B8895A','#9C6F44').replace(/^<path[^>]*\/>/,'')+
-      '<path d="M150 80 L180 95 L210 80" fill="none" stroke="#3B2412" stroke-width="1.2"/>'+
-      '<g transform="translate(-16 -30) rotate(-16 180 65)"><path d="M180 50 L210 65 L180 80 L150 65Z" fill="#E2BE8F" stroke="#3B2412" stroke-width="1.2"/><path d="M180 50 L180 80" stroke="#DC2626" stroke-width="4"/></g>'+
-      '<path d="M168 70 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3Z M200 52 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2Z M150 46 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2Z" fill="#FDE68A"/>';
-  } else {
-    s += cube(180,140,30,'#E2BE8F','#B8895A','#9C6F44')+
-      '<path d="M165 72.5 L195 87.5 M165 87.5 L195 72.5" stroke="#DC2626" stroke-width="4"/>'+
-      '<path d="M165 95 L165 125 M195 95 L195 125" stroke="#DC2626" stroke-width="4" opacity=".85"/>'+
-      '<rect x="173" y="100" width="14" height="12" rx="2" fill="#F59E0B" stroke="#3B2412" stroke-width="1.2"/><path d="M176 100 v-4 a4 4 0 0 1 8 0 v4" fill="none" stroke="#3B2412" stroke-width="1.8"/>'+
-      '<text x="196" y="120" font-family="system-ui,sans-serif" font-size="15" font-weight="900" fill="#3B2412" transform="skewY(-26 196 120)">?</text>';
+    s += '<circle cx="219" cy="104" r="80" fill="url(#shine)" class="shine"/>'+
+      '<path d="M200 60 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3Z M250 48 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2Z M180 92 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2Z" fill="#FDE68A" class="shine"/>';
   }
   // Boxy
   s += '<g id="hero"><ellipse cx="0" cy="3" rx="14" ry="4.5" fill="#000" fill-opacity=".3"/><g class="bob">'+boxyArt('map-boxy').replace('<svg ', '<svg x="-24" y="-46" width="48" height="44" ')+'</g></g>';
@@ -1495,11 +1759,10 @@ screens.home = function(){
     const lbl = st.nama+(state==='done'?', selesai':state==='lock'?', terkunci':', tahap sekarang');
     nodes += '<div class="node '+side+'" style="'+pct(p[0],p[1])+'">'+
       (state==='cur' ? '<span class="go-tag">Ayo!</span>' : '')+
-      '<button class="dot '+state+'" data-step="'+i+'" aria-label="'+lbl+'">'+inner+'</button>'+
-      '<span class="plank'+(state==='lock'?' dim':'')+'">'+st.nama+'<small>'+st.modul+'</small></span></div>';
+      '<button class="dot '+state+'" data-step="'+i+'" aria-label="'+lbl+', '+st.modul+'">'+inner+'</button></div>';
   });
-  nodes += '<button class="goal-hit" style="'+pct(180,100)+'" data-goal aria-label="Kotak Misteri'+(all?', sudah terbuka':', terkunci')+'"></button>';
-  nodes += '<span class="node-start" style="'+pct(180,1036)+'">MULAI</span>';
+  nodes += '<button class="goal-hit" style="'+pct(219,104)+'" data-goal aria-label="Pulau Harta Karun, Kotak Misteri'+(all?', sudah terbuka':', terkunci')+'"></button>';
+  nodes += '<span class="node-start" style="'+pct(200,1664)+'">MULAI</span>';
 
   const msg = all
     ? 'Kotak Misteri terbuka! Kamu resmi jadi <b>Pembongkar Ahli</b>.'
