@@ -428,6 +428,8 @@ img.v-el{height:auto}
 @keyframes glint{from{opacity:.15;transform:scale(.5)}to{opacity:1;transform:scale(1.15)}}
 .spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.hop{transform-box:fill-box;transform-origin:50% 100%;animation:hop .9s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.08,.92)}20%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-9px) scale(.94,1.06)}80%{transform:translateY(0) scale(1,1)}}
 .walk{animation:walk var(--t,6s) ease-in-out infinite alternate}
 @keyframes walk{to{transform:translateX(var(--d,24px))}}
 .floaty{animation:floaty 2.6s ease-in-out infinite alternate}
@@ -1594,7 +1596,7 @@ const STEPS = [
 function doneCount(){ let c=0; for(const s of STEPS){ if(s.done()) c++; else break; } return c; }
 const MAP_W = 360, MAP_H = 1060;
 // titik jalur: dermaga MULAI → Jajanan → Hutan → Pasar → Gudang → Dermaga Paket → Kotak Misteri
-const PTS = [[180,1010],[125,880],[235,720],[125,560],[235,400],[125,240],[180,140]];
+const PTS = [[180,998],[125,880],[235,720],[125,560],[235,400],[125,240],[180,140]];
 function segD(i){ const a=PTS[i], b=PTS[i+1], my=(a[1]+b[1])/2; return ' C '+a[0]+' '+my+', '+b[0]+' '+my+', '+b[0]+' '+b[1]; }
 function trailD(n){ let d='M '+PTS[0][0]+' '+PTS[0][1]; for(let i=0;i<n;i++) d+=segD(i); return d; }
 function rnd(i){ const x=Math.sin(i*12.9898+4.1)*43758.5453; return x-Math.floor(x); }
@@ -1610,7 +1612,7 @@ function island(c,rx,ry,top,side,seed){
   const d=blob(c[0],c[1],rx,ry,seed);
   return '<path d="'+d+'" transform="translate(0 24)" fill="none" stroke="#9FE3E8" stroke-opacity=".28" stroke-width="12"/>'+
     '<path d="'+d+'" transform="translate(0 18)" fill="'+side+'"/>'+
-    '<path d="'+d+'" fill="'+top+'"/>'+
+    '<path class="itop" d="'+d+'" fill="'+top+'"/>'+
     '<path d="'+blob(c[0],c[1]-4,rx*.82,ry*.7,seed+.5)+'" fill="#FFFFFF" fill-opacity=".12"/>';
 }
 function cube(x,gy,s,t,l,r){
@@ -1820,8 +1822,8 @@ function openBox(x,y){
 }
 function papan(x,y,a,b){
   const fit = (t,f,max)=> (t.length*f > max ? ' textLength="'+max+'" lengthAdjust="spacingAndGlyphs"' : '');
-  return at(x,y,1,'<ellipse class="ripple" cx="-20" cy="0" rx="6" ry="2" fill="none" stroke="#CFFAFE" stroke-width="1.4"/><ellipse class="ripple" cx="20" cy="0" rx="6" ry="2" fill="none" stroke="#CFFAFE" stroke-width="1.4" style="animation-delay:-1.2s"/>'+
-    '<rect x="-22" y="-38" width="4" height="38" fill="#5B3A1E"/><rect x="18" y="-38" width="4" height="38" fill="#5B3A1E"/>'+
+  return at(x,y,1,'<ellipse cx="0" cy="0.5" rx="12" ry="2.2" fill="#000" opacity=".16"/>'+
+    '<rect x="-12" y="-38" width="4" height="38" fill="#5B3A1E"/><rect x="8" y="-38" width="4" height="38" fill="#5B3A1E"/>'+
     '<rect x="-40" y="-44" width="80" height="30" rx="4" fill="#8B5A2B"'+OL+'/><rect x="-37" y="-41" width="74" height="24" rx="3" fill="none" stroke="#B07A45" stroke-width="1"/>'+
     '<circle cx="-35" cy="-39" r="1.3" fill="#FDE68A"/><circle cx="35" cy="-39" r="1.3" fill="#FDE68A"/>'+
     '<text x="0" y="-31.5" text-anchor="middle"'+FONT+' font-size="9.5" font-weight="900" fill="#FFF4E0"'+fit(a,5.6,68)+'>'+a+'</text>'+
@@ -1984,62 +1986,95 @@ function kotakMisteri(open){
   return s;
 }
 /* keenam pulau + isi (urut dari atas ke bawah; yang bawah tampak di depan) */
+function rabbit(x,y,o){
+  o = o||{}; const fur = o.fur||'#FFFFFF', reduce = reducedMotion();
+  const body = '<ellipse cx="1" cy="0.6" rx="8" ry="2" fill="#000" opacity=".18"/>'+
+    '<g class="hop" style="animation-delay:-'+(o.dl||0)+'s">'+
+    '<ellipse cx="-6.5" cy="-6.5" rx="2.8" ry="2.6" fill="#FFF"'+OL+'/>'+
+    '<ellipse cx="4.3" cy="-19.5" rx="1.8" ry="5.4" fill="'+fur+'"'+OL+' transform="rotate(-14 4.3 -19.5)"/><ellipse cx="4.3" cy="-19.5" rx=".7" ry="3.6" fill="#F9A8D4" transform="rotate(-14 4.3 -19.5)"/>'+
+    '<ellipse cx="7.8" cy="-19" rx="1.8" ry="5.4" fill="'+fur+'"'+OL+' transform="rotate(12 7.8 -19)"/><ellipse cx="7.8" cy="-19" rx=".7" ry="3.6" fill="#F9A8D4" transform="rotate(12 7.8 -19)"/>'+
+    '<ellipse cx="0" cy="-6" rx="7.2" ry="5.6" fill="'+fur+'"'+OL+'/>'+
+    '<ellipse cx="3.4" cy="-1.4" rx="2.6" ry="1.3" fill="'+fur+'"'+OL+'/>'+
+    '<circle cx="6.2" cy="-11.2" r="4.5" fill="'+fur+'"'+OL+'/>'+
+    '<circle cx="7.8" cy="-12" r=".85" fill="#1C1917"/><circle cx="10.4" cy="-10.6" r=".9" fill="#F472B6"/><circle cx="6.6" cy="-9.6" r="1.1" fill="#FBCFE8" opacity=".8"/></g>';
+  const inner = at(x,y,o.s||1,body,o.flip);
+  return (o.d && !reduce) ? '<g class="walk" style="--d:'+o.d+'px;--t:'+(o.t||5)+'s;animation-delay:-'+(o.dl||0)+'s">'+inner+'</g>' : inner;
+}
+/* keenam pulau + isinya. Tiap elemen diberi nama agar posisinya bisa diperiksa (kaki harus di atas pulau). */
 function pulauSVG(allDone, diam){
   const riak = (c,rx,ry,i)=>'<ellipse class="ripple" style="animation-delay:-'+(i*.7)+'s" cx="'+c[0]+'" cy="'+(c[1]+20)+'" rx="'+(rx*1.04)+'" ry="'+(ry*1.08)+'" fill="none" stroke="#CFFAFE" stroke-width="2.2"/>';
+  const isi = (k,o)=>'<g data-isle="'+k+'">'+Object.keys(o).map(n=>'<g data-n="'+n+'"'+(n[0]==='~'?' data-air="1"':'')+'>'+o[n]+'</g>').join('')+'</g>';
   let s = '';
   // 6. Pulau Kotak Misteri: harta karun & perhiasan
   s += riak([180,108],112,58,0) + island([180,108],112,58,'#CDB8F2','#6E5AA8',6)+
     '<path d="'+blob(180,112,84,38,16)+'" fill="#F3D9A0" opacity=".9"/>'+
-    palm(96,92,.85,0,0)+palm(268,90,.85,1,.9)+crown(122,98)+goblet(250,104)+
-    chestKecil(108,124)+goldBars(236,126,.9)+coins(132,136)+coins(262,138,.8)+
-    necklace(128,112,.8)+necklace(238,142,.7)+gem(146,128,'#E11D48')+gem(96,136,'#22D3EE')+gem(272,120,'#A3E635')+gem(222,108,'#F472B6')+gem(110,104,'#FDE047')+
-    starfish(90,150,'#F87171')+shell(262,152)+kilau(118,86,.8,.2)+kilau(258,84,.9,1)+kilau(100,116,.6,1.6)+kilau(280,134,.7,.5)+papan(320,152,'Kotak Misteri','Hadiah Akhir');
-  // 5. Dermaga Paket: kantor kurir, derek, dermaga, mobil paket
+    isi(0,{
+      palmKiri:palm(88,112,.8,0,0), palmKanan:palm(272,100,.8,1,.9), papan:papan(140,76,'Kotak Misteri','Hadiah Akhir'),
+      mahkota:crown(116,106), piala:goblet(250,110), peti:chestKecil(110,132), emas:goldBars(238,132,.9),
+      koinKiri:coins(132,142), koinKanan:coins(256,142,.8), kalungKiri:necklace(130,120,.8), kalungKanan:necklace(232,150,.7),
+      gem1:gem(148,132,'#E11D48'), gem2:gem(104,146,'#22D3EE'), gem3:gem(272,126,'#A3E635'), gem4:gem(222,114,'#F472B6'), gem5:gem(98,120,'#FDE047'),
+      bintangLaut:starfish(132,148,'#F87171'), kerang:shell(240,156),
+      '~kilau':kilau(118,92,.8,.2)+kilau(262,86,.9,1)+kilau(100,126,.6,1.6)+kilau(282,136,.7,.5)
+    });
+  // 5. Dermaga Paket: kantor kurir, derek, mobil paket
   s += riak([195,246],150,70,1) + island([195,246],150,70,'#D9B48A','#7A5434',5)+
-    pier(318,270,44)+house(250,222,56,28,'#F1E3C8','#CDB892','#B91C1C','PAKET')+crane(336,264)+
-    tree2(292,212,.7)+kraft(104,272,7)+kraft(118,279,6)+
-    kraft(224,264,9)+kraft(242,271,9)+kraft(233,252,7)+pallet(274,288)+kraft(274,284,7)+forklift(306,296,1)+van(98,298)+
-    person(206,300,{shirt:'#DC2626',carry:'box',d:22,t:5,dl:1})+person(258,248,{shirt:'#FDE047',pants:'#57534E',hair:'#3F2A14',s:.9})+
-    '<path d="M300 318 L344 318 L336 330 L308 330Z" fill="#7A4A23" stroke="#3B2412" stroke-width="1.2"/>' + kraft(322,318,7)+papan(40,278,'Dermaga Paket','Misi Literasi')+
+    isi(1,{
+      kantor:house(244,220,56,28,'#F1E3C8','#CDB892','#B91C1C','PAKET'), pohon:tree2(300,226,.7), derek:at(306,256,.8,crane(0,0)),
+      papan:papan(62,232,'Dermaga Paket','Misi Literasi'),
+      kardus1:kraft(218,264,9), kardus2:kraft(236,272,9), kardus3:kraft(227,252,7), petugas:person(262,252,{shirt:'#FDE047',pants:'#57534E',hair:'#3F2A14',s:.9}),
+      forklift:forklift(280,276,1), palet:pallet(244,300)+kraft(244,296,7), mobil:van(112,292),
+      kurir:person(196,304,{shirt:'#DC2626',carry:'box',d:20,t:5,dl:1})
+    })+
     birds('M380 190 C 300 160, 240 200, 160 175 C 80 150, 20 190, -40 170', 3, 16, '#F8FAFC', diam);
   // 4. Gudang Kaleng: gudang, piramida kaleng, forklift
   s += riak([165,406],150,70,2) + island([165,406],150,70,'#A9C1CF','#5F7B8C',4)+
-    at(92,392,.75,warehouse(0,0))+barrel(28,426)+
-    canPyr(46,448,['#DC2626','#E5E7EB','#FACC15'])+canPyr(110,456,['#FACC15','#DC2626','#E5E7EB'])+forklift(160,440)+
-    pallet(268,448)+kraft(268,444,7)+can(246,452,'#DC2626')+can(258,460,'#FACC15')+papan(320,434,'Gudang Kaleng','Latihan')+
-    person(150,468,{shirt:'#FACC15',pants:'#1E3A5F',hair:'#1C1917',d:-20,t:6,dl:2});
+    isi(2,{
+      tong1:barrel(262,372), tong2:barrel(270,386), tong3:barrel(288,398),
+      gudang:at(100,390,.75,warehouse(0,0)), papan:papan(56,442,'Gudang Kaleng','Latihan'),
+      kaleng1:canPyr(124,452,['#DC2626','#E5E7EB','#FACC15']),
+      forklift:forklift(170,412), pekerja:person(166,446,{shirt:'#FACC15',pants:'#1E3A5F',hair:'#1C1917',d:-16,t:6,dl:2}),
+      palet:pallet(252,448)+kraft(252,444,7), kalengA:can(280,430,'#DC2626'), kalengB:can(294,424,'#FACC15')
+    });
   // 3. Pasar Beras: lapak, pembeli berjalan, karung beras
   s += riak([195,566],150,70,3) + island([195,566],150,70,'#E8C766','#A9782F',3)+
-    bunting(196,506,342,516,12)+stall(218,540,'#DB2777')+stall(268,536,'#CA8A04')+stall(316,548,'#DC2626')+
-    umbrella(92,540)+sack(92,612)+sack(110,618,.9)+sack(100,600,.8)+papan(40,600,'Pasar Beras','Contoh Bertahap')+
-    person(238,556,{shirt:'#0EA5E9',hijab:'#F472B6',carry:'basket',s:.9})+person(290,553,{shirt:'#A3E635',pants:'#57534E',s:.9})+
-    person(206,588,{shirt:'#EF4444',hijab:'#FDE68A',carry:'bag',d:34,t:7})+person(262,596,{shirt:'#FDE047',pants:'#1E3A5F',hair:'#3F2A14',carry:'bag',d:-30,t:8,dl:2})+
-    person(234,604,{shirt:'#F472B6',hair:'#1C1917',s:.7,d:26,t:5,dl:1})+person(312,590,{shirt:'#FFFFFF',pants:'#7C2D12',carry:'basket',d:-22,t:6,dl:3})+
-    veg(214,622)+veg(240,626)+scaleIcon(290,622)+sack(318,618)+sack(332,612,.8)+bowl(266,626);
-  // 2. Hutan Istilah: hutan lebat, burung, papan BRUTO/NETTO/TARA
+    isi(3,{
+      '~bendera':bunting(196,506,330,516,12),
+      lapak1:stall(218,540,'#DB2777'), lapak2:stall(266,536,'#CA8A04'), lapak3:stall(310,554,'#DC2626'),
+      papan:papan(96,522,'Pasar Beras','Contoh Bertahap'), payung:umbrella(72,570),
+      ibu1:person(238,558,{shirt:'#0EA5E9',hijab:'#F472B6',carry:'basket',s:.9}), bapak1:person(288,556,{shirt:'#A3E635',pants:'#57534E',s:.9}),
+      ibu2:person(206,590,{shirt:'#EF4444',hijab:'#FDE68A',carry:'bag',d:30,t:7}), bapak2:person(266,596,{shirt:'#FDE047',pants:'#1E3A5F',hair:'#3F2A14',carry:'bag',d:-26,t:8,dl:2}),
+      anak:person(236,606,{shirt:'#F472B6',hair:'#1C1917',s:.7,d:22,t:5,dl:1}), bapak3:person(310,584,{shirt:'#FFFFFF',pants:'#7C2D12',carry:'basket',d:-18,t:6,dl:3}),
+      karung1:sack(88,590,.8), karung2:sack(92,598,.8), karung3:sack(114,606,.75),
+      sayur1:veg(214,622), sayur2:veg(240,624), mangkuk:bowl(250,616), timbangan:scaleIcon(280,604), karung4:sack(298,592,.8)
+    });
+  // 2. Hutan Istilah: hutan lebat, burung, kelinci, papan BRUTO/NETTO/TARA
   s += riak([165,726],150,70,4) + island([165,726],150,70,'#8CC56B','#4F7A3A',2)+
-    tree2(130,672,.95)+pine(152,676,.9)+tree2(100,676)+pine(78,684,.95)+tree2(52,692,.9)+tree2(165,684,.8)+
-    pine(36,712,.8)+tree2(66,716,.85)+pine(120,706,.8)+tree2(146,712,.8)+
-    tree2(270,700,.95)+pine(258,756,.8)+
-    signp(70,756,'#2563EB','BRUTO')+signp(106,762,'#16A34A','NETTO')+signp(142,768,'#EA580C','TARA')+
-    bush(32,750,.8)+bush(168,744,.7)+mushroom(46,770)+mushroom(54,776,.8)+mushroom(272,782)+
-    flower(88,782,'#F472B6')+flower(150,786,'#FDE047')+flower(60,786,'#FFF')+flower(256,788,'#F472B6')+flower(170,770,'#FFF')+
-    bookstand(120,792)+pine(176,792,.65)+papan(320,770,'Hutan Istilah','Kamus Istilah')+
+    isi(4,{
+      p1:tree2(130,672,.95), p2:pine(152,676,.9), p3:tree2(100,676), p4:pine(78,684,.95), p5:tree2(68,694,.9), p6:tree2(170,684,.8),
+      p7:pine(36,712,.8), p8:tree2(66,716,.85), p9:pine(120,706,.8), p10:tree2(146,712,.8), p11:tree2(270,700,.95),
+      kelinci1:rabbit(90,726,{d:8,t:4}), papan:papan(72,772,'Hutan Istilah','Kamus Istilah'),
+      bruto:signp(122,746,'#2563EB','BRUTO'), netto:signp(156,752,'#16A34A','NETTO'), tara:signp(190,758,'#EA580C','TARA'),
+      kelinci2:rabbit(132,770,{d:12,t:5,dl:.4}), cemara:pine(292,740,.8), semak:bush(284,758,.7),
+      bunga1:flower(104,774,'#F472B6'), kelinci3:rabbit(110,784,{fur:'#E7D3C1',d:10,t:4.5,dl:.7}), bunga2:flower(186,776,'#FDE047'),
+      kamus:bookstand(166,786), jamur:mushroom(264,768), bunga3:flower(276,756,'#FFF')
+    })+
     birds('M-30 690 C 60 630, 140 690, 220 640 C 290 600, 340 650, 400 620', 4, 14, '#1F2937', diam)+
     birds('M400 760 C 320 700, 240 740, 160 690 C 90 650, 40 690, -30 660', 3, 18, '#1F2937', diam);
   // 1. Pulau Jajanan: karnaval jajanan
   s += riak([195,886],150,70,5) + island([195,886],150,70,'#F2C48D','#B5653A',1)+
-    ferris(306,872)+tent(240,866)+bunting(204,836,284,844,9)+balloons(66,884)+
-    iceCream(214,912)+popcorn(242,914)+cottonCart(282,922)+donut(326,910)+
-    lolli(96,912,'#EC4899')+lolli(108,920,'#FDE047')+chips(112,948,'#DC2626',.8)+candy(72,900,'#F43F5E')+
-    chips(204,940,'#FACC15',.75)+candy(230,944,'#22D3EE')+candy(316,930,'#F43F5E')+
-    person(262,940,{shirt:'#22D3EE',hair:'#1C1917',s:.75,carry:'es',d:24,t:5})+person(300,944,{shirt:'#F472B6',hijab:'#FDE047',s:.75,carry:'bag',d:-20,t:6,dl:2})+papan(40,952,'Pulau Jajanan','Bongkar Kotak');
+    isi(5,{
+      tenda:tent(236,862), bianglala:ferris(300,866), '~bendera':bunting(204,834,284,842,9),
+      balon:balloons(62,882), donat:donut(88,860), permen4:candy(318,888,'#22D3EE'), pengunjung1:person(192,880,{shirt:'#F472B6',hijab:'#FDE047',s:.8,carry:'bag',d:12,t:6}),
+      permen1:lolli(86,902,'#EC4899'), permen2:lolli(86,914,'#FDE047'), anak:person(108,930,{shirt:'#22D3EE',hair:'#1C1917',s:.75,carry:'es',d:8,t:5}),
+      popcorn:popcorn(162,912), eskrim:iceCream(186,940), gulali:cottonCart(290,918),
+      papan:papan(236,944,'Pulau Jajanan','Bongkar Kotak'), keripik:chips(132,948,'#DC2626',.7)
+    });
   // dermaga MULAI
   s += riak([180,1012],50,24,6) + island([180,1012],50,24,'#C9A27A','#7A5434',9);
-  // rakit Timbangan Ajaib
-  s += '<path d="M278 652 L334 652 L330 664 L282 664Z" fill="#7A4A23" stroke="#3B2412" stroke-width="1.2"/><path d="M284 652 L284 664 M296 652 L296 664 M308 652 L308 664 M320 652 L320 664" stroke="#3B2412" stroke-width=".8"/>' + scaleIcon(306,652);
   return s;
 }
+
+
 function mapSVG(allDone){
   const diam = reducedMotion();
   const cu = causticURL();
@@ -2124,7 +2159,7 @@ screens.home = function(){
       '<button class="dot '+state+'" data-step="'+i+'" aria-label="'+lbl+', '+st.modul+'">'+inner+'</button></div>';
   });
   nodes += '<button class="goal-hit" style="'+pct(180,100)+'" data-goal aria-label="Kotak Misteri'+(all?', sudah terbuka':', terkunci')+'"></button>';
-  nodes += '<span class="node-start" style="'+pct(180,1036)+'">MULAI</span>';
+  nodes += '<span class="node-start" style="'+pct(180,1014)+'">MULAI</span>';
 
   const msg = all
     ? 'Kotak Misteri terbuka! Kamu resmi jadi <b>Pembongkar Ahli</b>.'
